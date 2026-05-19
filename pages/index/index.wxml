@@ -1,0 +1,71 @@
+<view class="page">
+  <!-- 导航栏 -->
+  <navbar title="FASHION" />
+
+  <!-- 英雄头部 -->
+  <view class="hero">
+    <view class="hero-overline fade-up">
+      <view class="gold-line"></view>
+      <text>MODEL PORTFOLIO</text>
+    </view>
+    <text class="hero-title fade-up">PORTFOLIO</text>
+    <text class="hero-sub fade-up">模特摄影作品集 · 2026</text>
+    <view class="hero-accent fade-up">
+      <view class="gold-dot"></view>
+      <view class="gold-divider"></view>
+      <view class="gold-dot"></view>
+    </view>
+  </view>
+
+  <!-- 分类筛选条 -->
+  <view class="filter-bar fade-up">
+    <scroll-view class="filter-scroll" scroll-x enhanced show-scrollbar="{{false}}">
+      <text
+        wx:for="{{['全部','时尚','高定','街拍','肖像','商业','复古','时装周','极简','妆容']}}"
+        wx:key="*this"
+        class="filter-item {{activeFilter === item ? 'active' : ''}}"
+        bindtap="onFilterTap"
+        data-filter="{{item}}"
+      >{{item}}</text>
+    </scroll-view>
+  </view>
+
+  <!-- 瀑布流 -->
+  <view class="waterfall reveal">
+    <view class="waterfall-col">
+      <photo-card
+        wx:for="{{leftColumn}}"
+        wx:key="id"
+        photo="{{item}}"
+        bind:tap="onPhotoTap"
+        bind:like="onPhotoLike"
+        bind:comment="onPhotoComment"
+      />
+    </view>
+    <view class="waterfall-col">
+      <photo-card
+        wx:for="{{rightColumn}}"
+        wx:key="id"
+        photo="{{item}}"
+        bind:tap="onPhotoTap"
+        bind:like="onPhotoLike"
+        bind:comment="onPhotoComment"
+      />
+    </view>
+  </view>
+
+  <!-- 加载状态 -->
+  <view class="load-state" wx:if="{{loading}}">
+    <view class="load-spinner"></view>
+    <text class="load-text">Loading</text>
+  </view>
+
+  <!-- 底部装饰 -->
+  <view class="footer-ornament">
+    <view class="gold-divider"></view>
+    <text class="footer-text">FASHION EDITORIAL</text>
+    <view class="gold-divider"></view>
+  </view>
+
+  <view class="safe-area-bottom" style="height: 40rpx;"></view>
+</view>

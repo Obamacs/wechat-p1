@@ -1,0 +1,138 @@
+<wxs src="../../utils/filter.wxs" module="f" />
+
+<view class="page">
+  <!-- 全屏轮播 -->
+  <swiper
+    class="swiper"
+    current="{{currentIndex}}"
+    indicator-dots="{{false}}"
+    bindchange="onSwiperChange"
+    duration="400"
+    easing-function="easeOutCubic"
+  >
+    <swiper-item wx:for="{{photos}}" wx:key="id">
+      <view class="slide">
+        <view class="slide-skeleton" wx:if="{{!item.loaded}}">
+          <view class="skeleton-shimmer" style="padding-bottom: {{item.ratio * 100}}%;"></view>
+        </view>
+        <!-- 图片 -->
+        <image
+          wx:if="{{item.type !== 'video'}}"
+          class="slide-img {{item.loaded ? 'loaded' : ''}}"
+          src="{{item.url}}"
+          mode="aspectFit"
+          data-index="{{index}}"
+          bindload="onImgLoad"
+        />
+        <!-- 视频 -->
+        <video
+          wx:if="{{item.type === 'video'}}"
+          class="slide-video {{item.loaded ? 'loaded' : ''}}"
+          src="{{item.url}}"
+          poster="{{item.poster}}"
+          autoplay="{{index === currentIndex}}"
+          loop
+          controls
+          object-fit="contain"
+          bindloadedmetadata="onImgLoad"
+          data-index="{{index}}"
+        />
+      </view>
+    </swiper-item>
+  </swiper>
+
+  <!-- 顶部：返回 + 计数器 -->
+  <view class="top-bar">
+    <view class="back-btn" bindtap="onBack">
+      <text class="back-icon">&#8249;</text>
+    </view>
+    <view class="counter">
+      <text class="counter-current">{{currentIndex + 1}}</text>
+      <view class="counter-divider"></view>
+      <text class="counter-total">{{photos.length}}</text>
+    </view>
+  </view>
+
+  <!-- 底部面板 -->
+  <view class="info-sheet {{showInfo ? 'expanded' : ''}}">
+    <view class="info-handle" bindtap="toggleInfo">
+      <view class="handle-bar"></view>
+    </view>
+
+    <scroll-view class="info-scroll" scroll-y enhanced show-scrollbar="{{false}}" wx:if="{{showInfo}}">
+      <view class="info-content">
+        <!-- 标题 & 摄影师 -->
+        <view class="info-header">
+          <text class="info-title">{{photo.title}}</text>
+          <text class="info-photographer">by {{photo.photographer}}</text>
+        </view>
+
+        <!-- 时尚描述 -->
+        <text class="info-desc">{{photo.description}}</text>
+
+        <!-- 标签 -->
+        <view class="info-tags">
+          <text class="info-tag" wx:for="{{photo.tags}}" wx:key="*this">{{item}}</text>
+        </view>
+
+        <text class="info-date">{{photo.date}}</text>
+
+        <!-- 操作栏 -->
+        <view class="action-row">
+          <view class="action-item" bindtap="onLike">
+            <text class="a-icon">{{liked ? '♥' : '♡'}}</text>
+            <text class="a-label">{{likes > 0 ? f.formatNumber(likes) : 'Like'}}</text>
+          </view>
+          <view class="action-divider"></view>
+          <button class="action-item" open-type="share">
+            <text class="a-icon">↗</text>
+            <text class="a-label">Share</text>
+          </button>
+          <view class="action-divider"></view>
+          <view class="action-item" bindtap="onDownload">
+            <text class="a-icon">↓</text>
+            <text class="a-label">Save</text>
+          </view>
+        </view>
+
+        <!-- 评论区 -->
+        <view class="comment-section">
+          <text class="comment-heading">Comments · {{comments.length}}</text>
+
+          <!-- 评论列表 -->
+          <view class="comment-list">
+            <view class="comment-item" wx:for="{{comments}}" wx:key="id">
+              <view class="comment-avatar">
+                <text class="avatar-text">G</text>
+              </view>
+              <view class="comment-body">
+                <text class="comment-text">{{item.text}}</text>
+                <text class="comment-time">{{item.time}}</text>
+              </view>
+            </view>
+            <view class="comment-empty" wx:if="{{comments.length === 0}}">
+              <text class="empty-text">No comments yet. Be the first.</text>
+            </view>
+          </view>
+
+          <!-- 评论输入 -->
+          <view class="comment-input-row">
+            <input
+              class="comment-input"
+              placeholder="Add a comment..."
+              placeholder-style="color: var(--text-tertiary);"
+              value="{{commentText}}"
+              bindinput="onCommentInput"
+              confirm-type="send"
+              bindconfirm="onSendComment"
+              maxlength="200"
+            />
+            <view class="send-btn {{commentText ? 'active' : ''}}" bindtap="onSendComment">
+              <text class="send-icon">↑</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+</view>

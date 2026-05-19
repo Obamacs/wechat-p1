@@ -1,0 +1,17 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/detail/detail"
+  ],
+  "window": {
+    "navigationStyle": "custom",
+    "backgroundColor": "#050505",
+    "backgroundTextStyle": "light"
+  },
+  "usingComponents": {
+    "photo-card": "/components/photo-card/photo-card",
+    "navbar": "/components/navbar/navbar"
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2"
+}

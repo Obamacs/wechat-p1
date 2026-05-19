@@ -1,0 +1,9 @@
+{
+  "usingComponents": {
+    "photo-card": "/components/photo-card/photo-card",
+    "navbar": "/components/navbar/navbar"
+  },
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark",
+  "disableScroll": false
+}

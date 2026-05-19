@@ -1,0 +1,10 @@
+// WXS 格式化工具 — 可在 WXML 中直接调用
+function formatNumber(n) {
+  if (n >= 10000) return (n / 10000).toFixed(1) + 'w'
+  if (n >= 1000) return (n / 1000).toFixed(1) + 'k'
+  return '' + n
+}
+
+module.exports = {
+  formatNumber: formatNumber
+}

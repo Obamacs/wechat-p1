@@ -1,0 +1,374 @@
+.page {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: #000;
+}
+
+/* === 轮播 === */
+.swiper {
+  width: 100%;
+  height: 100%;
+}
+
+.slide {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.slide-skeleton {
+  position: absolute;
+  width: 85%;
+  max-width: 560rpx;
+  overflow: hidden;
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #0a0a0a 100%);
+  background-size: 200% 200%;
+  animation: shimmer-gold 2s ease-in-out infinite;
+}
+
+.slide-img {
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.5s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.slide-img.loaded {
+  opacity: 1;
+}
+
+/* 视频 */
+.slide-video {
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.5s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.slide-video.loaded {
+  opacity: 1;
+}
+
+/* === 顶部栏 === */
+.top-bar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  padding: 88rpx 32rpx 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 10;
+}
+
+.back-btn {
+  width: 56rpx; height: 56rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1rpx solid rgba(255,255,255,0.12);
+  border-radius: 50%;
+  backdrop-filter: blur(20rpx);
+  background: rgba(0,0,0,0.3);
+}
+
+.back-icon {
+  font-size: 40rpx;
+  color: rgba(255,255,255,0.8);
+  font-weight: 200;
+  margin-top: -2rpx;
+}
+
+.counter {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+}
+
+.counter-current {
+  font-size: 28rpx;
+  color: var(--accent);
+  font-weight: 300;
+  font-variant-numeric: tabular-nums;
+  min-width: 36rpx;
+  text-align: right;
+}
+
+.counter-divider {
+  width: 20rpx;
+  height: 1px;
+  background: rgba(255,255,255,0.2);
+}
+
+.counter-total {
+  font-size: 24rpx;
+  color: rgba(255,255,255,0.3);
+  font-weight: 200;
+  font-variant-numeric: tabular-nums;
+}
+
+/* === 底部面板 === */
+.info-sheet {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  z-index: 20;
+  background: linear-gradient(transparent 0%, rgba(0,0,0,0.7) 30%, rgba(5,5,5,0.96) 100%);
+  backdrop-filter: blur(30rpx);
+  border-top: 1rpx solid var(--border);
+  padding-bottom: constant(safe-area-inset-bottom);
+  padding-bottom: env(safe-area-inset-bottom);
+  transition: transform 0.45s cubic-bezier(0.32, 0.72, 0, 1);
+  transform: translateY(calc(100% - 140rpx));
+}
+
+.info-sheet.expanded {
+  transform: translateY(0);
+  max-height: 70vh;
+}
+
+.info-handle {
+  display: flex;
+  justify-content: center;
+  padding: 16rpx 0 8rpx;
+}
+
+.handle-bar {
+  width: 48rpx; height: 4rpx;
+  border-radius: 2rpx;
+  background: rgba(201,169,110,0.3);
+}
+
+.info-scroll {
+  max-height: calc(70vh - 100rpx);
+}
+
+.info-content {
+  padding: 0 32rpx 32rpx;
+}
+
+/* 标题 */
+.info-header {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 12rpx;
+}
+
+.info-title {
+  font-size: 40rpx;
+  font-weight: 200;
+  color: var(--text-primary);
+  letter-spacing: 4rpx;
+}
+
+.info-photographer {
+  font-size: 22rpx;
+  color: var(--accent-dim);
+  margin-top: 4rpx;
+  letter-spacing: 2rpx;
+}
+
+/* 描述 */
+.info-desc {
+  font-size: 24rpx;
+  color: rgba(255,255,255,0.45);
+  font-style: italic;
+  line-height: 1.6;
+  display: block;
+  margin-bottom: 20rpx;
+}
+
+/* 标签 */
+.info-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10rpx;
+  margin-bottom: 16rpx;
+}
+
+.info-tag {
+  font-size: 20rpx;
+  color: var(--accent);
+  padding: 4rpx 16rpx;
+  border: 1rpx solid rgba(201,169,110,0.2);
+  letter-spacing: 2rpx;
+}
+
+.info-date {
+  font-size: 20rpx;
+  color: var(--text-tertiary);
+  letter-spacing: 2rpx;
+}
+
+/* 操作栏 */
+.action-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 32rpx;
+  padding: 28rpx 0;
+  border-top: 1rpx solid var(--border);
+  border-bottom: 1rpx solid var(--border);
+  gap: 0;
+}
+
+.action-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+  padding: 8rpx 40rpx;
+  background: none;
+  border: none;
+  line-height: 1;
+  transition: transform 0.2s ease;
+}
+
+.action-item:active {
+  transform: scale(0.92);
+}
+
+.a-icon {
+  font-size: 40rpx;
+  color: var(--text-primary);
+  transition: color 0.3s ease;
+}
+
+.action-item:active .a-icon {
+  color: var(--accent);
+}
+
+.a-label {
+  font-size: 18rpx;
+  color: var(--text-tertiary);
+  letter-spacing: 3rpx;
+  text-transform: uppercase;
+}
+
+.action-divider {
+  width: 1rpx;
+  height: 32rpx;
+  background: var(--border);
+}
+
+/* === 评论区 === */
+.comment-section {
+  padding-top: 28rpx;
+}
+
+.comment-heading {
+  font-size: 22rpx;
+  color: var(--text-secondary);
+  letter-spacing: 2rpx;
+  display: block;
+  margin-bottom: 20rpx;
+}
+
+.comment-list {
+  margin-bottom: 24rpx;
+}
+
+.comment-item {
+  display: flex;
+  gap: 12rpx;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid var(--border);
+}
+
+.comment-avatar {
+  width: 48rpx; height: 48rpx;
+  border-radius: 50%;
+  background: var(--accent-glow);
+  border: 1rpx solid var(--border-strong);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.avatar-text {
+  font-size: 20rpx;
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.comment-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.comment-text {
+  font-size: 26rpx;
+  color: var(--text-primary);
+  line-height: 1.5;
+}
+
+.comment-time {
+  font-size: 20rpx;
+  color: var(--text-tertiary);
+}
+
+.comment-empty {
+  padding: 32rpx 0;
+  text-align: center;
+}
+
+.empty-text {
+  font-size: 22rpx;
+  color: var(--text-tertiary);
+  font-style: italic;
+}
+
+/* 评论输入 */
+.comment-input-row {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  padding: 16rpx 0;
+}
+
+.comment-input {
+  flex: 1;
+  height: 72rpx;
+  padding: 0 20rpx;
+  background: var(--bg-elevated);
+  border: 1rpx solid var(--border);
+  color: var(--text-primary);
+  font-size: 26rpx;
+  transition: border-color 0.3s ease;
+}
+
+.comment-input:focus {
+  border-color: var(--border-strong);
+}
+
+.send-btn {
+  width: 72rpx; height: 72rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-elevated);
+  border: 1rpx solid var(--border);
+  transition: all 0.3s ease;
+}
+
+.send-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.send-icon {
+  font-size: 32rpx;
+  color: var(--text-tertiary);
+  transition: color 0.3s ease;
+}
+
+.send-btn.active .send-icon {
+  color: var(--text-inverse);
+}

@@ -1,0 +1,38 @@
+/* === 超模摄影作品集 — 设计令牌 === */
+page {
+  /* 背景 */
+  --bg-primary: #050505;
+  --bg-surface: #0d0d0d;
+  --bg-elevated: #141414;
+  --bg-glass: rgba(10,10,10,0.85);
+
+  /* 文字 */
+  --text-primary: #EBE5DD;
+  --text-secondary: #8A8378;
+  --text-tertiary: #5C5650;
+  --text-inverse: #0a0a0a;
+
+  /* 金色系 */
+  --accent: #C9A96E;
+  --accent-dim: #8B764A;
+  --accent-glow: rgba(201,169,110,0.12);
+  --accent-strong: rgba(201,169,110,0.25);
+
+  /* 边框 */
+  --border: rgba(201,169,110,0.08);
+  --border-strong: rgba(201,169,110,0.18);
+
+  /* 阴影 */
+  --shadow-card: 0 2rpx 24rpx rgba(0,0,0,0.6);
+  --shadow-gold: 0 2rpx 32rpx rgba(201,169,110,0.06);
+  --shadow-float: 0 8rpx 48rpx rgba(0,0,0,0.7);
+
+  /* 圆角 */
+  --radius-none: 0;
+  --radius-sm: 2rpx;
+  --radius-md: 4rpx;
+  --radius-lg: 8rpx;
+
+  /* 排版 */
+  --font-display: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", sans-serif;
+}

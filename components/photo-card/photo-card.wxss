@@ -1,0 +1,180 @@
+.card {
+  margin-bottom: 12rpx;
+  background: var(--bg-surface);
+  transition: transform 0.35s cubic-bezier(0.22, 0.61, 0.36, 1);
+  position: relative;
+}
+
+.card:active {
+  transform: scale(0.975);
+}
+
+.card-img-wrap {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* 骨架屏 */
+.card-skeleton {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  z-index: 0;
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(135deg, #0d0d0d 0%, #1a1a1a 50%, #0d0d0d 100%);
+  background-size: 200% 200%;
+  animation: shimmer-gold 2s ease-in-out infinite;
+}
+
+.card-img {
+  display: block;
+  width: 100%;
+  opacity: 0;
+  transition: opacity 0.5s cubic-bezier(0.22, 0.61, 0.36, 1);
+  position: relative;
+  z-index: 1;
+}
+
+.card.loaded .card-img {
+  opacity: 1;
+}
+
+/* 金色细边框 */
+.card-border {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  border: 1rpx solid var(--border);
+  pointer-events: none;
+  z-index: 3;
+  transition: border-color 0.4s ease;
+}
+
+.card:active .card-border {
+  border-color: var(--border-strong);
+}
+
+/* 悬浮层 */
+.card-overlay {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 16rpx;
+  background: linear-gradient(
+    180deg,
+    rgba(0,0,0,0.5) 0%,
+    transparent 35%,
+    transparent 55%,
+    rgba(0,0,0,0.7) 100%
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.card:active .card-overlay {
+  opacity: 1;
+}
+
+/* 视频播放按钮 */
+.play-btn {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+  pointer-events: none;
+}
+
+.play-icon {
+  font-size: 56rpx;
+  color: #fff;
+  text-shadow: 0 0 40rpx rgba(0,0,0,0.6);
+  filter: drop-shadow(0 2rpx 8rpx rgba(0,0,0,0.5));
+}
+
+.play-label {
+  font-size: 18rpx;
+  color: rgba(255,255,255,0.8);
+  letter-spacing: 6rpx;
+  background: rgba(0,0,0,0.4);
+  padding: 4rpx 16rpx;
+  border-radius: 4rpx;
+}
+
+/* 顶部操作栏 */
+.overlay-top {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8rpx;
+}
+
+.overlay-action {
+  display: flex;
+  align-items: center;
+  gap: 4rpx;
+  padding: 6rpx 12rpx;
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(12rpx);
+  border: 1rpx solid rgba(255,255,255,0.06);
+  border-radius: 16rpx;
+}
+
+.action-icon {
+  font-size: 26rpx;
+  color: rgba(255,255,255,0.7);
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.overlay-action:active .action-icon {
+  transform: scale(1.25);
+}
+
+.like-icon.liked {
+  color: #E85D75;
+}
+
+.comment-icon {
+  font-size: 24rpx;
+}
+
+.action-num {
+  font-size: 18rpx;
+  color: rgba(255,255,255,0.5);
+  font-variant-numeric: tabular-nums;
+  min-width: 20rpx;
+}
+
+/* 底部信息 */
+.overlay-bottom {
+  display: flex;
+  flex-direction: column;
+}
+
+.card-title {
+  font-size: 22rpx;
+  font-weight: 500;
+  color: #fff;
+  letter-spacing: 2rpx;
+  line-height: 1.2;
+}
+
+.card-desc {
+  font-size: 18rpx;
+  color: rgba(255,255,255,0.45);
+  margin-top: 4rpx;
+  line-height: 1.4;
+  font-style: italic;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}

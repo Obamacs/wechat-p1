@@ -1,0 +1,75 @@
+.navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  background: rgba(5,5,5,0.92);
+  backdrop-filter: blur(20rpx);
+  transition: background 0.4s ease;
+}
+
+.navbar.transparent {
+  background: transparent;
+  backdrop-filter: none;
+}
+
+.navbar-border {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border-strong), transparent);
+}
+
+.navbar-inner {
+  height: 88rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32rpx;
+}
+
+.navbar-left,
+.navbar-right {
+  width: 88rpx;
+  display: flex;
+  align-items: center;
+}
+
+.navbar-center {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.navbar-title {
+  font-size: 28rpx;
+  font-weight: 400;
+  color: var(--text-primary);
+  letter-spacing: 12rpx;
+  text-transform: uppercase;
+}
+
+.navbar-accent {
+  width: 24rpx;
+  height: 1px;
+  background: var(--accent-dim);
+  margin-top: 4rpx;
+}
+
+.back-btn {
+  width: 52rpx;
+  height: 52rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1rpx solid var(--border-strong);
+  border-radius: 50%;
+}
+
+.back-icon {
+  font-size: 36rpx;
+  color: var(--text-primary);
+  font-weight: 200;
+  margin-top: -2rpx;
+}

@@ -1,0 +1,40 @@
+<wxs src="../../utils/filter.wxs" module="f" />
+
+<view class="card {{imgLoaded ? 'loaded' : ''}}" bindtap="onTap">
+  <view class="card-img-wrap">
+    <!-- 骨架屏 -->
+    <view class="card-skeleton" wx:if="{{!imgLoaded}}">
+      <view class="skeleton-shimmer" style="padding-bottom: {{photo.ratio * 100}}%;"></view>
+    </view>
+    <image
+      class="card-img"
+      src="{{photo.thumb}}"
+      mode="widthFix"
+      bindload="onImgLoad"
+    />
+    <!-- 视频播放按钮 -->
+    <view class="play-btn" wx:if="{{imgLoaded && photo.type === 'video'}}">
+      <text class="play-icon">▶</text>
+      <text class="play-label">VIDEO</text>
+    </view>
+    <!-- 悬浮层 -->
+    <view class="card-overlay" wx:if="{{imgLoaded}}">
+      <view class="overlay-top">
+        <view class="overlay-action" catchtap="onLike">
+          <text class="action-icon like-icon {{photo.liked ? 'liked' : ''}}">{{photo.liked ? '♥' : '♡'}}</text>
+          <text class="action-num" wx:if="{{photo.likes > 0}}">{{f.formatNumber(photo.likes)}}</text>
+        </view>
+        <view class="overlay-action" catchtap="onComment">
+          <text class="action-icon comment-icon">◌</text>
+          <text class="action-num" wx:if="{{photo.commentCount > 0}}">{{photo.commentCount}}</text>
+        </view>
+      </view>
+      <view class="overlay-bottom">
+        <text class="card-title">{{photo.title}}</text>
+        <text class="card-desc">{{photo.description}}</text>
+      </view>
+    </view>
+    <!-- 金色边框 -->
+    <view class="card-border"></view>
+  </view>
+</view>
