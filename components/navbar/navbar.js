@@ -25,7 +25,7 @@ Component({
     attached() {
       this.setData({
         statusBarHeight: app.globalData.statusBarHeight,
-        navBarHeight: 44
+        navBarHeight: app.globalData.navBarHeight
       })
     }
   },

@@ -1,0 +1,87 @@
+<view class="page">
+  <navbar title="UPLOAD WORK" showBack="{{true}}" />
+
+  <view class="upload">
+    <view class="hero">
+      <view class="hero-overline">
+        <view class="gold-line"></view>
+        <text>PORTFOLIO SUBMISSION</text>
+        <view class="gold-line"></view>
+      </view>
+      <text class="hero-title">SUBMIT</text>
+      <text class="hero-sub">手机上传作品，审核通过后展示在首页。</text>
+    </view>
+
+    <view class="form-section">
+      <input
+        class="field"
+        maxlength="40"
+        placeholder="作品标题"
+        placeholder-style="color: var(--text-tertiary);"
+        value="{{title}}"
+        bindinput="onTitleInput"
+      />
+      <textarea
+        class="textarea"
+        maxlength="200"
+        auto-height
+        placeholder="作品描述"
+        placeholder-style="color: var(--text-tertiary);"
+        value="{{description}}"
+        bindinput="onDescriptionInput"
+      />
+
+      <view class="tag-list">
+        <text
+          wx:for="{{tags}}"
+          wx:key="name"
+          class="tag {{item.selected ? 'active' : ''}}"
+          data-tag="{{item.name}}"
+          bindtap="onTagTap"
+        >{{item.name}}</text>
+      </view>
+
+      <view class="choose-btn" bindtap="onChooseImages">
+        <text>{{selectedFiles.length ? selectedFiles.length + ' PHOTOS SELECTED' : 'CHOOSE PHOTOS'}}</text>
+      </view>
+
+      <view class="preview-grid" wx:if="{{selectedFiles.length}}">
+        <image
+          wx:for="{{selectedFiles}}"
+          wx:key="tempFilePath"
+          class="preview-img"
+          src="{{item.tempFilePath}}"
+          mode="aspectFill"
+        />
+      </view>
+
+      <view class="submit-btn {{selectedFiles.length && !submitting ? 'active' : ''}}" bindtap="onSubmit">
+        <text>{{submitting ? 'SUBMITTING' : 'SUBMIT FOR REVIEW'}}</text>
+      </view>
+      <text class="progress-text" wx:if="{{uploadProgress}}">Uploading {{uploadProgress}}</text>
+      <text class="form-note">提交后会进入审核列表，审核通过才会显示在首页。</text>
+    </view>
+
+    <view class="mine-section">
+      <view class="section-head">
+        <text class="section-label">MY SUBMISSIONS</text>
+        <text class="count">{{myPhotos.length}}</text>
+      </view>
+
+      <view class="mine-list" wx:if="{{myPhotos.length}}">
+        <view class="mine-item" wx:for="{{myPhotos}}" wx:key="id">
+          <image class="mine-img" src="{{item.fileID}}" mode="aspectFill" />
+          <view class="mine-info">
+            <text class="mine-title">{{item.title}}</text>
+            <text class="mine-meta">{{item.date}} · {{item.statusLabel}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="empty-state" wx:else>
+        <view class="gold-dot"></view>
+        <text>还没有提交作品。</text>
+      </view>
+    </view>
+  </view>
+</view>

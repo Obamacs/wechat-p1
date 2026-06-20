@@ -1,15 +1,20 @@
 {
   "pages": [
     "pages/index/index",
-    "pages/detail/detail"
+    "pages/detail/detail",
+    "pages/about/about",
+    "pages/diary/diary",
+    "pages/album/album",
+    "pages/upload/upload",
+    "pages/admin/admin"
   ],
   "window": {
     "navigationStyle": "custom",
     "backgroundColor": "#050505",
     "backgroundTextStyle": "light"
   },
+  "lazyCodeLoading": "requiredComponents",
   "usingComponents": {
-    "photo-card": "/components/photo-card/photo-card",
     "navbar": "/components/navbar/navbar"
   },
   "sitemapLocation": "sitemap.json",

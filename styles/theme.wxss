@@ -35,4 +35,123 @@ page {
 
   /* 排版 */
   --font-display: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", sans-serif;
+
+  /* 动画 */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quint: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* 安全区域 */
+  --safe-bottom: constant(safe-area-inset-bottom);
+  --safe-bottom: env(safe-area-inset-bottom);
+}
+
+/* === 共享装饰元素（各页面通过 @import 引用） === */
+.gold-line {
+  width: 32rpx;
+  height: 1px;
+  background: var(--accent);
+}
+
+.gold-dot {
+  width: 6rpx;
+  height: 6rpx;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.gold-divider {
+  width: 64rpx;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent-dim), transparent);
+}
+
+.gold-divider-long {
+  width: 160rpx;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent-dim), var(--accent), var(--accent-dim), transparent);
+}
+
+.section-label {
+  font-size: 20rpx;
+  color: var(--accent-dim);
+  letter-spacing: 10rpx;
+  display: block;
+  text-transform: uppercase;
+}
+
+/* === 共享空状态 === */
+.empty-state {
+  min-height: 240rpx;
+  padding: 32rpx;
+  box-sizing: border-box;
+  border: 1rpx solid var(--border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22rpx;
+}
+
+.empty-state text {
+  font-size: 24rpx;
+  color: var(--text-tertiary);
+  line-height: 1.8;
+  text-align: center;
+  max-width: 520rpx;
+}
+
+/* === 共享底部装饰 === */
+.footer-ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20rpx;
+  padding: 56rpx 0 40rpx;
+}
+
+.footer-text {
+  font-size: 18rpx;
+  color: var(--text-tertiary);
+  letter-spacing: 8rpx;
+  white-space: nowrap;
+}
+
+/* === 页面过渡动画 === */
+.page-enter {
+  animation: pageIn 0.35s var(--ease-out-expo) both;
+}
+
+@keyframes pageIn {
+  from {
+    opacity: 0;
+    transform: translateY(16rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* === 骨架屏通用 === */
+.skeleton-shimmer {
+  background: linear-gradient(135deg, #0d0d0d 0%, #1a1a1a 50%, #0d0d0d 100%);
+  background-size: 200% 200%;
+  animation: shimmer-gold 2s ease-in-out infinite;
+}
+
+@keyframes shimmer-gold {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* === 触摸反馈工具类 === */
+.tap-active {
+  transition: transform 0.2s var(--spring), opacity 0.2s ease;
+}
+
+.tap-active:active {
+  transform: scale(0.96);
+  opacity: 0.85;
 }

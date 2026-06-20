@@ -1,7 +1,7 @@
 <wxs src="../../utils/filter.wxs" module="f" />
 
 <view class="page">
-  <!-- 全屏轮播 -->
+  <!-- 全屏轮播 — 增加双击检测 -->
   <swiper
     class="swiper"
     current="{{currentIndex}}"
@@ -11,7 +11,8 @@
     easing-function="easeOutCubic"
   >
     <swiper-item wx:for="{{photos}}" wx:key="id">
-      <view class="slide">
+      <view class="slide" bindtap="onSwiperTap">
+        <!-- 骨架屏 -->
         <view class="slide-skeleton" wx:if="{{!item.loaded}}">
           <view class="skeleton-shimmer" style="padding-bottom: {{item.ratio * 100}}%;"></view>
         </view>
@@ -51,6 +52,10 @@
       <view class="counter-divider"></view>
       <text class="counter-total">{{photos.length}}</text>
     </view>
+    <!-- 双击提示（仅首次） -->
+    <view class="double-tap-hint" wx:if="{{!showInfo}}" catchtap="preventBubble">
+      <text>双击点赞</text>
+    </view>
   </view>
 
   <!-- 底部面板 -->
@@ -67,7 +72,7 @@
           <text class="info-photographer">by {{photo.photographer}}</text>
         </view>
 
-        <!-- 时尚描述 -->
+        <!-- 描述 -->
         <text class="info-desc">{{photo.description}}</text>
 
         <!-- 标签 -->
@@ -80,7 +85,7 @@
         <!-- 操作栏 -->
         <view class="action-row">
           <view class="action-item" bindtap="onLike">
-            <text class="a-icon">{{liked ? '♥' : '♡'}}</text>
+            <text class="a-icon {{liked ? 'liked' : ''}}">{{liked ? '♥' : '♡'}}</text>
             <text class="a-label">{{likes > 0 ? f.formatNumber(likes) : 'Like'}}</text>
           </view>
           <view class="action-divider"></view>

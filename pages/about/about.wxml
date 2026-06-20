@@ -1,0 +1,98 @@
+<view class="page">
+  <!-- 导航栏 -->
+  <navbar title="MODEL PROFILE" showBack="{{true}}" />
+
+  <!-- 英雄区 — 姓名 -->
+  <view class="hero {{fadeIn ? 'visible' : ''}}">
+    <view class="hero-overline">
+      <view class="gold-line"></view>
+      <text>{{model.title}}</text>
+      <view class="gold-line"></view>
+    </view>
+    <text class="hero-name">{{model.name}}</text>
+    <text class="hero-name-cn">{{model.nameCn}}</text>
+    <view class="hero-location">
+      <view class="gold-dot"></view>
+      <text>{{model.location}}</text>
+      <view class="gold-dot"></view>
+    </view>
+  </view>
+
+  <!-- 统计区 — 模特资料卡 -->
+  <view class="stats-section {{fadeIn ? 'visible' : ''}}">
+    <view class="stats-grid">
+      <view class="stat-item" wx:for="{{statsEntries}}" wx:key="key">
+        <text class="stat-label">{{item.label}}</text>
+        <view class="stat-value-row">
+          <text class="stat-value">{{item.value}}</text>
+          <text class="stat-unit" wx:if="{{item.unit}}">{{item.unit}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 分割装饰 -->
+  <view class="section-divider {{fadeIn ? 'visible' : ''}}">
+    <view class="gold-dot"></view>
+    <view class="gold-divider-long"></view>
+    <view class="gold-dot"></view>
+  </view>
+
+  <!-- 传记 -->
+  <view class="bio-section {{fadeIn ? 'visible' : ''}}">
+    <text class="section-label">BIOGRAPHY</text>
+    <text class="bio-text">{{model.bio}}</text>
+    <text class="bio-text-cn">{{model.bioCn}}</text>
+  </view>
+
+  <!-- 社论 / 杂志 -->
+  <view class="editorial-section {{fadeIn ? 'visible' : ''}}">
+    <text class="section-label">EDITORIALS</text>
+    <view class="editorial-list">
+      <view class="editorial-item" wx:for="{{model.editorials}}" wx:key="*this">
+        <text class="editorial-num">{{'0' + (index + 1)}}</text>
+        <view class="editorial-divider"></view>
+        <text>{{item}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 代理 & 联系 -->
+  <view class="contact-section {{fadeIn ? 'visible' : ''}}">
+    <text class="section-label">REPRESENTATION</text>
+    <view class="agency-card">
+      <text class="agency-name">{{model.agency}}</text>
+      <text class="agency-name-cn">{{model.agencyCn}}</text>
+      <view class="contact-divider"></view>
+      <view class="contact-row">
+        <text class="contact-label">EMAIL</text>
+        <text class="contact-value">{{model.contact.email}}</text>
+      </view>
+      <view class="contact-row">
+        <text class="contact-label">WECHAT</text>
+        <text class="contact-value">{{model.contact.wechat}}</text>
+      </view>
+      <view class="contact-row">
+        <text class="contact-label">INSTAGRAM</text>
+        <text class="contact-value">{{model.contact.instagram}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部 CTA -->
+  <view class="cta-section {{fadeIn ? 'visible' : ''}}">
+    <view class="cta-btn" bindtap="onViewPortfolio">
+      <text class="cta-text">VIEW PORTFOLIO</text>
+      <text class="cta-arrow">→</text>
+    </view>
+  </view>
+
+  <!-- 底部装饰 -->
+  <view class="footer-ornament">
+    <view class="gold-divider"></view>
+    <text class="footer-text">MODEL PROFILE</text>
+    <view class="gold-divider"></view>
+  </view>
+
+  <view class="safe-area-bottom" style="height: 48rpx;"></view>
+</view>

@@ -15,6 +15,11 @@ Component({
       this.setData({ imgLoaded: true })
     },
 
+    onImgError() {
+      // 图片加载失败时仍显示占位区域，避免空白
+      this.setData({ imgLoaded: true })
+    },
+
     onTap() {
       this.triggerEvent('tap', { photo: this.properties.photo })
     },

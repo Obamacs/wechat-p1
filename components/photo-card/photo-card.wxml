@@ -10,7 +10,9 @@
       class="card-img"
       src="{{photo.thumb}}"
       mode="widthFix"
+      lazy-load
       bindload="onImgLoad"
+      binderror="onImgError"
     />
     <!-- 视频播放按钮 -->
     <view class="play-btn" wx:if="{{imgLoaded && photo.type === 'video'}}">

@@ -1,0 +1,87 @@
+<view class="page">
+  <navbar title="COUPLE ALBUM" showBack="{{true}}" />
+
+  <view class="album">
+    <view class="hero">
+      <view class="hero-overline">
+        <view class="gold-line"></view>
+        <text>SHARED MEMORIES</text>
+        <view class="gold-line"></view>
+      </view>
+      <text class="hero-title">ALBUM</text>
+      <text class="hero-sub">日记码 {{diaryCode || '未解锁'}}</text>
+    </view>
+
+    <view class="upload-panel">
+      <view class="panel-head">
+        <text class="section-label">UPLOAD</text>
+        <text class="photo-count">{{photos.length}} PHOTOS</text>
+      </view>
+
+      <view class="privacy-toggle">
+        <view
+          class="privacy-item {{visibility === 'couple' ? 'active' : ''}}"
+          data-visibility="couple"
+          bindtap="onVisibilityTap"
+        >
+          <text>双方可见</text>
+        </view>
+        <view
+          class="privacy-item {{visibility === 'private' ? 'active' : ''}}"
+          data-visibility="private"
+          bindtap="onVisibilityTap"
+        >
+          <text>仅自己可见</text>
+        </view>
+      </view>
+
+      <view class="upload-btn {{token && !uploading ? 'active' : ''}}" bindtap="onChooseImages">
+        <text>{{uploading ? 'UPLOADING' : 'ADD PHOTOS'}}</text>
+      </view>
+      <text class="upload-note">每次最多选择 9 张。隐私设置会应用到本次上传的照片。</text>
+    </view>
+
+    <view class="gallery-section">
+      <view class="panel-head">
+        <text class="section-label">GALLERY</text>
+        <view class="mini-btn" bindtap="onRefreshPhotos">
+          <text>REFRESH</text>
+        </view>
+      </view>
+
+      <view class="photo-grid" wx:if="{{photos.length}}">
+        <view class="photo-card" wx:for="{{photos}}" wx:key="id">
+          <image
+            class="photo-img"
+            src="{{item.fileID}}"
+            mode="aspectFill"
+            data-index="{{index}}"
+            bindtap="onPreviewPhoto"
+          />
+          <view class="photo-meta">
+            <view>
+              <text class="photo-owner">{{item.ownerLabel}}</text>
+              <text class="photo-date">{{item.date}}</text>
+            </view>
+            <text class="photo-privacy {{item.visibility === 'private' ? 'private' : ''}}">{{item.privacyLabel}}</text>
+          </view>
+          <view
+            class="delete-btn {{item.createdBySelf ? '' : 'disabled'}}"
+            data-id="{{item.id}}"
+            data-index="{{index}}"
+            bindtap="onDeletePhoto"
+          >
+            <text>{{item.createdBySelf ? 'DELETE' : 'LOCKED'}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="empty-state" wx:else>
+        <view class="gold-dot"></view>
+        <text>{{loading ? '正在同步相册...' : '还没有照片。上传第一张属于你们的瞬间。'}}</text>
+      </view>
+    </view>
+
+    <view class="safe-area-bottom" style="height: 48rpx;"></view>
+  </view>
+</view>

@@ -1,0 +1,31 @@
+.ph-card {
+  margin-bottom: 12rpx;
+  background: #0d0d0d;
+  position: relative;
+}
+
+.ph-img-wrap {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.ph-shimmer {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(135deg, #0d0d0d 0%, #1a1a1a 50%, #0d0d0d 100%);
+  background-size: 200% 200%;
+  animation: shimmer 2s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.ph-border {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  border: 1rpx solid rgba(201,169,110,0.08);
+  pointer-events: none;
+}

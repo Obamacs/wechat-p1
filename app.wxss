@@ -8,17 +8,24 @@ page {
   overflow-x: hidden;
 }
 
-/* === 全局动画 === */
+/* === 全局入场动画 === */
 .reveal {
-  animation: reveal 0.7s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  animation: reveal 0.7s var(--ease-out-quint) both;
+  will-change: opacity, transform;
 }
 
 .fade-up {
-  animation: fadeUp 0.8s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  animation: fadeUp 0.8s var(--ease-out-quint) both;
+  will-change: opacity, transform;
 }
 
-.fade-up:nth-child(2) { animation-delay: 0.1s; }
-.fade-up:nth-child(3) { animation-delay: 0.2s; }
+.fade-up:nth-child(2) { animation-delay: 0.08s; }
+.fade-up:nth-child(3) { animation-delay: 0.16s; }
+.fade-up:nth-child(4) { animation-delay: 0.24s; }
+.fade-up:nth-child(5) { animation-delay: 0.30s; }
+.fade-up:nth-child(6) { animation-delay: 0.35s; }
+.fade-up:nth-child(7) { animation-delay: 0.39s; }
+.fade-up:nth-child(8) { animation-delay: 0.42s; }
 
 @keyframes reveal {
   from { opacity: 0; transform: scale(1.02); }
@@ -30,14 +37,18 @@ page {
   to   { opacity: 1; transform: translateY(0); }
 }
 
-@keyframes shimmer-gold {
-  0%   { background-position: 200% 0; }
-  100% { background-position: -200% 0; }
+/* === 心跳动画（点赞用） === */
+@keyframes heartBeat {
+  0%   { transform: scale(1); }
+  15%  { transform: scale(1.3); }
+  30%  { transform: scale(0.95); }
+  45%  { transform: scale(1.15); }
+  60%  { transform: scale(1); }
+  100% { transform: scale(1); }
 }
 
-@keyframes pulse-gold {
-  0%, 100% { opacity: 0.4; }
-  50%      { opacity: 1; }
+.heart-beat {
+  animation: heartBeat 0.6s ease;
 }
 
 /* === 安全区域 === */
@@ -58,4 +69,9 @@ button {
 
 button::after {
   border: none;
+}
+
+/* === 通用 loading 旋转 === */
+@keyframes spin {
+  to { transform: rotate(360deg); }
 }

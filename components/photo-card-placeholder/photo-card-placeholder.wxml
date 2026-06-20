@@ -1,0 +1,6 @@
+<view class="ph-card">
+  <view class="ph-img-wrap" style="padding-bottom: {{photo.ratio * 100}}%;">
+    <view class="ph-shimmer"></view>
+  </view>
+  <view class="ph-border"></view>
+</view>

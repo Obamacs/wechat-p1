@@ -1,3 +1,5 @@
+const app = getApp()
+
 Page({
   data: {
     currentIndex: 0,
@@ -7,17 +9,20 @@ Page({
     liked: false,
     likes: 0,
     comments: [],
-    commentText: ''
+    commentText: '',
+    // 双击检测
+    _lastTapTime: 0
   },
 
   onLoad(options) {
     const { id } = options
-    const likedMap = wx.getStorageSync('liked_map') || {}
-    const allPhotos = getApp().globalData.photos.map(p => ({
+
+    // 确保 photos 数据是最新的
+    const allPhotos = app.globalData.photos.map(p => ({
       ...p,
-      liked: !!likedMap[p.id],
       loaded: false
     }))
+
     const idx = allPhotos.findIndex(p => p.id === id)
     const i = idx >= 0 ? idx : 0
     const currentPhoto = allPhotos[i]
@@ -36,9 +41,14 @@ Page({
     })
 
     this.loadComments(currentPhoto.id)
+
     if (options.openComments) {
-      this.setData({ showInfo: true })
+      // 延迟展开评论区，等渲染完成
+      setTimeout(() => {
+        this.setData({ showInfo: true })
+      }, 500)
     }
+
     this.preloadNeighbors(i)
   },
 
@@ -62,9 +72,11 @@ Page({
     const index = e.detail.current
     const photo = this.data.photos[index]
 
+    if (!photo) return
+
     this.setData({
       currentIndex: index,
-      photo: photo,
+      photo,
       liked: photo.liked,
       likes: photo.likes,
       showInfo: false,
@@ -80,6 +92,20 @@ Page({
     this.setData({ showInfo: !this.data.showInfo })
   },
 
+  // 双击点赞 — 在 swiper 中检测
+  onSwiperTap(e) {
+    const now = Date.now()
+    const last = this.data._lastTapTime
+    this.data._lastTapTime = now
+
+    if (last && now - last < 300) {
+      // 双击 — 切换点赞
+      this.onLike()
+      // 重置防止三连击
+      this.data._lastTapTime = 0
+    }
+  },
+
   // 点赞
   onLike() {
     const { photo, liked } = this.data
@@ -88,8 +114,10 @@ Page({
 
     likedMap[photo.id] = newLiked
     wx.setStorageSync('liked_map', likedMap)
+    app.refreshStorageCache()
 
-    const newLikes = photo.likes + (newLiked ? 1 : -1)
+    const baseLikes = photo.baseLikes || photo.likes || 0
+    const newLikes = baseLikes + (newLiked ? 1 : 0)
     const idx = this.data.photos.findIndex(p => p.id === photo.id)
 
     const update = {
@@ -137,13 +165,7 @@ Page({
 
     all[photo.id] = list
     wx.setStorageSync('photo_comments', all)
-
-    // 更新全局评论数
-    const gPhotos = getApp().globalData.photos
-    const gi = gPhotos.findIndex(p => p.id === photo.id)
-    if (gi >= 0) {
-      gPhotos[gi].commentCount = list.length
-    }
+    app.refreshStorageCache()
 
     // 更新当前页数据
     const idx = this.data.photos.findIndex(p => p.id === photo.id)
@@ -160,7 +182,7 @@ Page({
     wx.vibrateShort({ type: 'light' })
   },
 
-  // 下载图片（视频不支持）
+  // 下载图片
   onDownload() {
     const { photo } = this.data
     if (!photo || !photo.url) return
@@ -185,6 +207,9 @@ Page({
               wx.showToast({ title: 'Need album permission', icon: 'none' })
             }
           })
+        } else {
+          wx.hideLoading()
+          wx.showToast({ title: 'Download failed', icon: 'none' })
         }
       },
       fail: () => {
@@ -207,6 +232,9 @@ Page({
       }
     })
   },
+
+  // 阻止 swiper 上的事件冒泡
+  preventBubble() {},
 
   onShareAppMessage() {
     const { photo } = this.data

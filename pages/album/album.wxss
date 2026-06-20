@@ -1,0 +1,233 @@
+.page {
+  min-height: 100vh;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+.album {
+  padding: 44rpx 32rpx 0;
+}
+
+.gold-line {
+  width: 32rpx;
+  height: 1px;
+  background: var(--accent);
+}
+
+.gold-dot {
+  width: 6rpx;
+  height: 6rpx;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.hero {
+  padding: 32rpx 0 44rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero-overline {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  margin-bottom: 24rpx;
+}
+
+.hero-overline text {
+  font-size: 18rpx;
+  color: var(--accent);
+  letter-spacing: 7rpx;
+}
+
+.hero-title {
+  font-size: 72rpx;
+  font-weight: 100;
+  color: var(--text-primary);
+  letter-spacing: 20rpx;
+  margin-right: -20rpx;
+  line-height: 1;
+}
+
+.hero-sub {
+  margin-top: 16rpx;
+  font-size: 22rpx;
+  color: var(--text-tertiary);
+  letter-spacing: 5rpx;
+}
+
+.upload-panel,
+.gallery-section {
+  padding: 28rpx 0;
+  border-top: 1rpx solid var(--border);
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24rpx;
+  margin-bottom: 22rpx;
+}
+
+.section-label {
+  font-size: 20rpx;
+  color: var(--accent-dim);
+  letter-spacing: 10rpx;
+}
+
+.photo-count {
+  font-size: 18rpx;
+  color: var(--text-tertiary);
+  letter-spacing: 4rpx;
+  font-variant-numeric: tabular-nums;
+}
+
+.privacy-toggle {
+  display: flex;
+  border: 1rpx solid var(--border);
+}
+
+.privacy-item {
+  flex: 1;
+  height: 72rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-tertiary);
+}
+
+.privacy-item.active {
+  background: var(--accent);
+  color: var(--text-inverse);
+}
+
+.privacy-item text {
+  font-size: 24rpx;
+  letter-spacing: 2rpx;
+}
+
+.upload-btn {
+  height: 86rpx;
+  margin-top: 22rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1rpx solid var(--border);
+  color: var(--text-tertiary);
+}
+
+.upload-btn.active {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.upload-btn text,
+.mini-btn text,
+.delete-btn text {
+  font-size: 18rpx;
+  letter-spacing: 5rpx;
+}
+
+.upload-note {
+  display: block;
+  margin-top: 16rpx;
+  font-size: 22rpx;
+  color: var(--text-tertiary);
+  line-height: 1.6;
+}
+
+.mini-btn {
+  min-width: 132rpx;
+  height: 54rpx;
+  padding: 0 18rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  border: 1rpx solid var(--border);
+  color: var(--text-tertiary);
+}
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14rpx;
+}
+
+.photo-card {
+  min-width: 0;
+  border: 1rpx solid var(--border);
+  background: rgba(255,255,255,0.025);
+}
+
+.photo-img {
+  width: 100%;
+  height: 260rpx;
+  display: block;
+  background: var(--bg-surface);
+}
+
+.photo-meta {
+  min-height: 72rpx;
+  padding: 14rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10rpx;
+}
+
+.photo-owner,
+.photo-date,
+.photo-privacy {
+  display: block;
+  font-size: 18rpx;
+  letter-spacing: 3rpx;
+  color: var(--text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+
+.photo-owner {
+  color: var(--accent-dim);
+}
+
+.photo-privacy {
+  flex-shrink: 0;
+  color: var(--accent);
+}
+
+.photo-privacy.private {
+  color: #E85D75;
+}
+
+.delete-btn {
+  height: 54rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-top: 1rpx solid var(--border);
+  color: var(--text-tertiary);
+}
+
+.delete-btn.disabled {
+  opacity: 0.45;
+}
+
+.empty-state {
+  min-height: 240rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22rpx;
+  border: 1rpx solid var(--border);
+}
+
+.empty-state text {
+  max-width: 520rpx;
+  font-size: 24rpx;
+  color: var(--text-tertiary);
+  line-height: 1.8;
+  text-align: center;
+}

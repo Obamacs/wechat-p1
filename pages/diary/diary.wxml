@@ -1,0 +1,160 @@
+<view class="page">
+  <navbar title="COUPLE DIARY" showBack="{{true}}" />
+
+  <view wx:if="{{!unlocked}}" class="gate">
+    <view class="gate-overline">
+      <view class="gold-line"></view>
+      <text>{{mode === 'create' ? 'CREATE SPACE' : mode === 'join' ? 'JOIN SPACE' : 'PRIVATE SPACE'}}</text>
+      <view class="gold-line"></view>
+    </view>
+
+    <text class="gate-title">TWO HEARTS</text>
+    <text class="gate-sub">
+      {{mode === 'create' ? '创建一个云端情侣日记空间，得到日记码后分享给对方。' : mode === 'join' ? '输入对方给你的日记码和密码，加入同一个空间。' : '输入情侣密码，进入你们的云端日记。'}}
+    </text>
+
+    <view class="mode-switch" wx:if="{{!hasLocalSpace}}">
+      <view class="mode-item {{mode === 'create' ? 'active' : ''}}" bindtap="onModeCreate">
+        <text>CREATE</text>
+      </view>
+      <view class="mode-item {{mode === 'join' ? 'active' : ''}}" bindtap="onModeJoin">
+        <text>JOIN</text>
+      </view>
+    </view>
+
+    <view class="saved-code" wx:if="{{hasLocalSpace}}">
+      <text class="saved-label">DIARY CODE</text>
+      <text class="saved-value">{{diaryCode}}</text>
+      <view class="copy-code" bindtap="onCopyCode">
+        <text>COPY</text>
+      </view>
+    </view>
+
+    <view class="password-box">
+      <input
+        wx:if="{{mode === 'join'}}"
+        class="password-input"
+        maxlength="12"
+        placeholder="日记码"
+        placeholder-style="color: var(--text-tertiary);"
+        value="{{codeInput}}"
+        bindinput="onCodeInput"
+      />
+      <input
+        class="password-input"
+        password
+        maxlength="32"
+        placeholder="{{mode === 'create' ? '设置情侣密码' : '情侣密码'}}"
+        placeholder-style="color: var(--text-tertiary);"
+        value="{{password}}"
+        bindinput="onPasswordInput"
+        confirm-type="done"
+        bindconfirm="onUnlock"
+      />
+      <input
+        wx:if="{{mode === 'create'}}"
+        class="password-input"
+        password
+        maxlength="32"
+        placeholder="再次输入密码"
+        placeholder-style="color: var(--text-tertiary);"
+        value="{{confirmPassword}}"
+        bindinput="onConfirmPasswordInput"
+        confirm-type="done"
+        bindconfirm="onUnlock"
+      />
+    </view>
+
+    <view class="primary-btn {{password && !loading ? 'active' : ''}}" bindtap="onUnlock">
+      <text>{{loading ? 'LOADING' : mode === 'create' ? 'CREATE SPACE' : 'ENTER DIARY'}}</text>
+    </view>
+
+    <view class="forget-link" wx:if="{{hasLocalSpace}}" bindtap="onForgetLocalSpace">
+      <text>CHANGE DIARY CODE</text>
+    </view>
+
+    <text class="gate-note">云端日记可跨设备共享；请只把日记码和密码发给可信的人。</text>
+  </view>
+
+  <view wx:else class="diary">
+    <view class="code-bar">
+      <view>
+        <text class="code-label">DIARY CODE</text>
+        <text class="code-value">{{diaryCode}}</text>
+      </view>
+      <view class="copy-code" bindtap="onCopyCode">
+        <text>COPY</text>
+      </view>
+    </view>
+
+    <view class="album-entry" bindtap="onOpenAlbum">
+      <view>
+        <text class="album-entry-label">COUPLE ALBUM</text>
+        <text class="album-entry-sub">上传手机照片，设置双方可见或仅自己可见。</text>
+      </view>
+      <text class="album-entry-arrow">→</text>
+    </view>
+
+    <view class="compose-section">
+      <view class="section-head">
+        <text class="section-label">TODAY</text>
+        <text class="entry-count">{{entries.length}} NOTES</text>
+      </view>
+
+      <textarea
+        class="diary-input"
+        value="{{draft}}"
+        maxlength="2000"
+        auto-height
+        cursor-spacing="80"
+        placeholder="写下或粘贴此刻的心情..."
+        placeholder-style="color: var(--text-tertiary);"
+        bindinput="onDraftInput"
+      />
+
+      <view class="compose-actions">
+        <text class="draft-count">{{draft.length}} / 2000</text>
+        <view class="save-btn {{canSave && !loading ? 'active' : ''}}" bindtap="onSaveEntry">
+          <text>{{loading ? 'SYNC' : 'SAVE'}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="entries-section">
+      <view class="section-head">
+        <text class="section-label">MEMORIES</text>
+        <view class="head-actions">
+          <view class="mini-btn" bindtap="onRefreshEntries">
+            <text>REFRESH</text>
+          </view>
+          <view class="mini-btn" bindtap="onLock">
+            <text>LOCK</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="entry-list" wx:if="{{entries.length}}">
+        <view class="entry-card" wx:for="{{entries}}" wx:key="id">
+          <view class="entry-meta">
+            <view>
+              <text class="entry-author">{{item.authorLabel}}</text>
+              <text class="entry-date">{{item.date}}</text>
+            </view>
+            <text class="entry-time">{{item.time}}</text>
+          </view>
+          <text class="entry-text">{{item.text}}</text>
+          <view class="entry-actions">
+            <text class="delete-link" data-id="{{item.id}}" bindtap="onDeleteEntry">DELETE</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="empty-state" wx:else>
+        <view class="gold-dot"></view>
+        <text>{{loading ? '正在同步...' : '还没有日记。第一条可以很短，只要是真心的。'}}</text>
+      </view>
+    </view>
+
+    <view class="safe-area-bottom" style="height: 48rpx;"></view>
+  </view>
+</view>

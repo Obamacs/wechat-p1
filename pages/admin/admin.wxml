@@ -1,0 +1,66 @@
+<view class="page">
+  <navbar title="REVIEW" showBack="{{true}}" />
+
+  <view class="admin">
+    <view class="hero">
+      <view class="hero-overline">
+        <view class="gold-line"></view>
+        <text>PORTFOLIO REVIEW</text>
+        <view class="gold-line"></view>
+      </view>
+      <text class="hero-title">REVIEW</text>
+      <text class="hero-sub">管理云端作品库，首页只展示已通过且未隐藏的作品。</text>
+      <view class="seed-btn" bindtap="onSeedLegacy">
+        <text>IMPORT LEGACY WORKS</text>
+      </view>
+      <view class="refresh-btn" bindtap="onRefresh">
+        <text>REFRESH</text>
+      </view>
+    </view>
+
+    <view class="denied" wx:if="{{denied}}">
+      <view class="gold-dot"></view>
+      <text>当前微信账号没有审核权限。请把你的 OpenID 填入云函数 ADMIN_OPENIDS。</text>
+      <text class="openid">{{openid}}</text>
+      <view class="copy-openid" bindtap="onCopyOpenid">
+        <text>COPY OPENID</text>
+      </view>
+    </view>
+
+    <view class="review-list" wx:elif="{{photos.length}}">
+      <view class="review-card" wx:for="{{photos}}" wx:key="id">
+        <image
+          class="review-img"
+          src="{{item.imageUrl}}"
+          mode="aspectFill"
+          data-index="{{index}}"
+          bindtap="onPreview"
+        />
+        <view class="review-info">
+          <text class="review-title">{{item.title}}</text>
+          <text class="review-desc">{{item.description || 'No description'}}</text>
+          <text class="review-meta">{{item.date}} · {{item.statusText}} · {{item.tagsText}}</text>
+        </view>
+        <view class="review-actions">
+          <view class="action approve" wx:if="{{item.status !== 'approved'}}" data-id="{{item.id}}" bindtap="onApprove">
+            <text>APPROVE</text>
+          </view>
+          <view class="action" wx:else data-id="{{item.id}}" bindtap="onToggleHome">
+            <text>{{item.toggleText}}</text>
+          </view>
+          <view class="action" data-id="{{item.id}}" bindtap="onReject">
+            <text>REJECT</text>
+          </view>
+          <view class="action danger" data-id="{{item.id}}" bindtap="onDelete">
+            <text>DELETE</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="empty-state" wx:else>
+      <view class="gold-dot"></view>
+      <text>{{loading ? '正在加载...' : '暂无作品记录。可以先导入旧作品，或等待手机上传投稿。'}}</text>
+    </view>
+  </view>
+</view>

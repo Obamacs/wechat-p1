@@ -1,7 +1,11 @@
 {
   "usingComponents": {
     "photo-card": "/components/photo-card/photo-card",
+    "photo-card-placeholder": "/components/photo-card-placeholder/photo-card-placeholder",
     "navbar": "/components/navbar/navbar"
+  },
+  "componentPlaceholder": {
+    "photo-card": "photo-card-placeholder"
   },
   "enablePullDownRefresh": true,
   "backgroundTextStyle": "dark",

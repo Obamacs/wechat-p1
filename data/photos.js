@@ -50,12 +50,21 @@ const photoFiles = [
   // { file: 'video1.mp4', width: 1080, height: 1920 },
 ]
 
+function getStableLikes(seed, index) {
+  let hash = index + 17
+  for (let i = 0; i < seed.length; i++) {
+    hash = (hash * 31 + seed.charCodeAt(i)) % 8900
+  }
+  return hash + 100
+}
+
 function resolvePhotos(dimCache) {
   return photoFiles.map((p, i) => {
     const dims = dimCache[p.file]
     const width = p.width || (dims && dims.width) || 750
     const height = p.height || (dims && dims.height) || 1000
     const type = getFileType(p.file)
+    const baseLikes = p.likes || getStableLikes(p.file, i)
     return {
       id: `photo_${i + 1}`,
       type,
@@ -64,12 +73,13 @@ function resolvePhotos(dimCache) {
       poster: type === 'video' ? buildPosterUrl(p.file) : '',
       width,
       height,
-      ratio: width / height,
+      ratio: height / width,
       title: p.title || `Look ${i + 1}`,
       photographer: 'Yiyi Wu',
       description: descriptions[i % descriptions.length],
       tags: p.tags || tagsList[i % tagsList.length],
-      likes: Math.floor(Math.random() * 8900) + 100,
+      baseLikes,
+      likes: baseLikes,
       liked: false,
       commentCount: 0,
       date: p.date || `2026-0${(i % 9) + 1}-${String((i % 28) + 1).padStart(2, '0')}`
@@ -89,6 +99,7 @@ function generatePhotos(count, basePhotos) {
   const baseId = basePhotos.length
   for (let i = 0; i < count; i++) {
     const src = basePhotos[i % basePhotos.length]
+    const baseLikes = getStableLikes(`${src.id}_${i}`, baseId + i)
     result.push({
       ...src,
       id: `photo_extra_${baseId + i + 1}`,
@@ -96,7 +107,8 @@ function generatePhotos(count, basePhotos) {
       photographer: 'Yiyi Wu',
       description: descriptions[(baseId + i) % descriptions.length],
       tags: tagsList[(baseId + i) % tagsList.length],
-      likes: Math.floor(Math.random() * 8900) + 100,
+      baseLikes,
+      likes: baseLikes,
       liked: false,
       commentCount: 0,
       date: `2026-0${((baseId + i) % 9) + 1}-${String(((baseId + i) % 28) + 1).padStart(2, '0')}`

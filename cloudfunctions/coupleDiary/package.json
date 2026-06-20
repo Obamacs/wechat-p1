@@ -1,0 +1,9 @@
+{
+  "name": "couple-diary",
+  "version": "1.0.0",
+  "description": "Cloud function for the couple diary feature",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

@@ -18,12 +18,6 @@
   margin-bottom: 20rpx;
 }
 
-.gold-line {
-  width: 24rpx;
-  height: 1px;
-  background: var(--accent);
-}
-
 .hero-overline text {
   font-size: 20rpx;
   color: var(--accent);
@@ -54,17 +48,117 @@
   margin-top: 28rpx;
 }
 
-.gold-dot {
-  width: 6rpx;
-  height: 6rpx;
-  border-radius: 50%;
+/* 链接入口 */
+.hero-links {
+  margin-top: 32rpx;
+  display: flex;
+  gap: 16rpx;
+  align-items: center;
+}
+
+.hero-link-item {
+  padding: 12rpx 22rpx;
+  border: 1rpx solid var(--border);
+  transition: all 0.35s ease;
+}
+
+.hero-link-item text {
+  font-size: 20rpx;
+  color: var(--text-tertiary);
+  letter-spacing: 6rpx;
+  white-space: nowrap;
+}
+
+.hero-link-item.diary text {
+  color: var(--accent-dim);
+}
+
+.hero-link-item:active {
+  border-color: var(--border-strong);
+}
+
+.hero-link-item:active text {
+  color: var(--accent);
+}
+
+/* CTA 按钮 */
+.hero-actions {
+  margin-top: 22rpx;
+  display: flex;
+  justify-content: center;
+  gap: 14rpx;
+}
+
+.hero-action {
+  min-width: 172rpx;
+  height: 56rpx;
+  padding: 0 18rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  border: 1rpx solid var(--accent);
+  color: var(--accent);
+}
+
+.hero-action text {
+  font-size: 18rpx;
+  letter-spacing: 5rpx;
+}
+
+.hero-action:active {
+  background: var(--accent);
+  color: var(--text-inverse);
+}
+
+.hero-action:active text {
+  color: var(--text-inverse);
+}
+
+/* 空状态 */
+.empty-portfolio {
+  margin: 24rpx 32rpx 0;
+  min-height: 240rpx;
+  padding: 36rpx 28rpx;
+  box-sizing: border-box;
+  border: 1rpx solid var(--border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22rpx;
+}
+
+.empty-portfolio text {
+  font-size: 24rpx;
+  color: var(--text-tertiary);
+  line-height: 1.8;
+  text-align: center;
+}
+
+.empty-action {
+  min-width: 180rpx;
+  height: 56rpx;
+  padding: 0 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  border: 1rpx solid var(--accent);
+  color: var(--accent);
+}
+
+.empty-action text {
+  font-size: 18rpx;
+  letter-spacing: 5rpx;
+}
+
+.empty-action:active {
   background: var(--accent);
 }
 
-.gold-divider {
-  width: 60rpx;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--accent-dim), transparent);
+.empty-action:active text {
+  color: var(--text-inverse);
 }
 
 /* === 筛选条 === */
@@ -89,6 +183,7 @@
   border: 1rpx solid var(--border);
   letter-spacing: 2rpx;
   transition: all 0.35s ease;
+  white-space: nowrap;
 }
 
 .filter-item.active {
@@ -110,8 +205,15 @@
   min-width: 0;
 }
 
-/* === 加载 === */
-.load-state {
+/* === 骨架卡片 === */
+.skeleton-card {
+  margin-bottom: 12rpx;
+  background: var(--bg-surface);
+  overflow: hidden;
+}
+
+/* === 加载更多 === */
+.load-more {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -129,10 +231,6 @@
   animation: spin 1s linear infinite;
 }
 
-@keyframes spin {
-  to { transform: rotate(360deg); }
-}
-
 .load-text {
   font-size: 20rpx;
   color: var(--text-tertiary);
@@ -140,18 +238,19 @@
   text-transform: uppercase;
 }
 
-/* === 底部装饰 === */
-.footer-ornament {
+/* 管理入口 */
+.admin-link {
   display: flex;
-  align-items: center;
   justify-content: center;
-  gap: 20rpx;
-  padding: 56rpx 0 40rpx;
+  padding: 0 0 32rpx;
 }
 
-.footer-text {
+.admin-link text {
   font-size: 18rpx;
   color: var(--text-tertiary);
-  letter-spacing: 8rpx;
-  white-space: nowrap;
+  letter-spacing: 6rpx;
+}
+
+.admin-link:active text {
+  color: var(--accent-dim);
 }

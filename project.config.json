@@ -1,5 +1,6 @@
 {
   "description": "Yiyi Wu · Fashion Portfolio",
+  "cloudfunctionRoot": "cloudfunctions/",
   "packOptions": {
     "ignore": [],
     "include": []
@@ -7,13 +8,13 @@
   "setting": {
     "bundle": false,
     "userConfirmedBundleSwitch": false,
-    "urlCheck": false,
+    "urlCheck": true,
     "scopeDataCheck": false,
     "coverView": true,
     "es6": true,
     "postcss": true,
     "compileHotReLoad": false,
-    "lazyloadPlaceholderEnable": false,
+    "lazyloadPlaceholderEnable": true,
     "preloadBackgroundData": false,
     "minified": true,
     "autoAudits": false,
@@ -47,8 +48,8 @@
     "disableSWC": true
   },
   "compileType": "miniprogram",
-  "libVersion": "3.6.0",
-  "appid": "wxd3e83765ed4c13aa",
+  "libVersion": "3.16.0",
+  "appid": "wxfbff6020a501df4e",
   "projectname": "yiyiwu-portfolio",
   "condition": {},
   "editorSetting": {
